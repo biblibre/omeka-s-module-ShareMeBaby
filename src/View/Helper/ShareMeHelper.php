@@ -26,7 +26,7 @@ class ShareMeHelper extends AbstractHelper
     public function __invoke()
     {
         // We use the module options
-        $configuration = $this->module_settings->get('share_me_baby_configuration', array());
+        $configuration = $this->module_settings->get('share_me_baby_configuration', []);
         $block_heading = $configuration['block_heading'] ?? '';
         $networks = $configuration['networks'] ?? [];
         $twitter_handle = $configuration['twitter_handle'] ?? '';
@@ -34,13 +34,12 @@ class ShareMeHelper extends AbstractHelper
         $view = $this->getView();
 
         return $view->partial('social-sharing-block/common/block-layouts/social-sharing-block', [
-            'block_heading'  => $block_heading,
-            'networks'       => $networks,
-            'this_url'       => $view->serverUrl(true),
-            'title'          => $view->headTitle()->renderTitle(),
+            'block_heading' => $block_heading,
+            'networks' => $networks,
+            'this_url' => $view->serverUrl(true),
+            'title' => $view->headTitle()->renderTitle(),
             'twitter_handle' => $twitter_handle,
-        ] );
+        ]);
 
     }
 }
-

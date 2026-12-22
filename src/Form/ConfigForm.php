@@ -22,11 +22,11 @@ class ConfigForm extends Form implements InputFilterProviderInterface
     public function init()
     {
         $this->add([
-        'name' => 'block_heading',
+            'name' => 'block_heading',
             'type' => Element\Text::class,
             'options' => [
                 'label' => 'Default block heading',         // @translate
-                'info'  => 'This text will be used as the default for the block heading option.', // @translate
+                'info' => 'This text will be used as the default for the block heading option.', // @translate
             ],
         ]);
         $this->add([
@@ -34,7 +34,7 @@ class ConfigForm extends Form implements InputFilterProviderInterface
             'type' => Element\Text::class,
             'options' => [
                 'label' => 'X (Twitter) handle for sharing',    // @translate
-                'info'  => 'Enter optional X (Twitter) handle', // @translate
+                'info' => 'Enter optional X (Twitter) handle', // @translate
             ],
         ]);
         $this->add([
@@ -42,7 +42,7 @@ class ConfigForm extends Form implements InputFilterProviderInterface
             'type' => Element\MultiCheckbox::class,
             'options' => [
                 'label' => 'Enable sharing',                                                   // @translate
-                'info'  => 'Check box to display a button for sharing on the social network',  // @translate
+                'info' => 'Check box to display a button for sharing on the social network',  // @translate
                 'value_options' => [
                     [
                         'value' => 'enable_bluesky',

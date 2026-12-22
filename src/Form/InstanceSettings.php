@@ -24,7 +24,7 @@ class InstanceSettings extends Form
             'type' => Element\Text::class,
             'options' => [
                 'label' => 'Block heading',                               // @translate
-                'info'  => 'If empty, the heading will not be displayed', // @translate
+                'info' => 'If empty, the heading will not be displayed', // @translate
             ],
         ]);
         $this->add([
@@ -32,7 +32,7 @@ class InstanceSettings extends Form
             'type' => Element\MultiCheckbox::class,
             'options' => [
                 'label' => 'Enable sharing',                                                   // @translate
-                'info'  => 'Check box to display a button for sharing on the social network',  // @translate
+                'info' => 'Check box to display a button for sharing on the social network',  // @translate
                 'value_options' => [
                     [
                         'value' => 'enable_bluesky',

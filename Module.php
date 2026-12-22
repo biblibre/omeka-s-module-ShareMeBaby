@@ -34,8 +34,8 @@ class Module extends AbstractModule
      */
     public function getConfigForm(PhpRenderer $renderer)
     {
-        $settings      = $this->getServiceLocator()->get('Omeka\Settings');
-        $configuration = $settings->get('share_me_baby_configuration', array());
+        $settings = $this->getServiceLocator()->get('Omeka\Settings');
+        $configuration = $settings->get('share_me_baby_configuration', []);
 
         $form = new ConfigForm;
         $form->init();

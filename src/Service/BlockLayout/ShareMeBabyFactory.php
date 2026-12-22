@@ -17,8 +17,8 @@ class ShareMeBabyFactory implements FactoryInterface
 {
     public function __invoke(ContainerInterface $services, $requestedName, ?array $options = null)
     {
-        $settings        = $services->get('Omeka\Settings');
-        $defaultSettings = $settings->get('share_me_baby_configuration', array());
+        $settings = $services->get('Omeka\Settings');
+        $defaultSettings = $settings->get('share_me_baby_configuration', []);
 
         return new ShareMeBaby(
             $services->get('FormElementManager'),

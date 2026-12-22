@@ -30,7 +30,7 @@ return [
             'ShareMeBaby' => Service\BlockLayout\ShareMeBabyFactory::class,
         ],
     ],
-/*
+    /*
     'resource_page_block_layouts' => [
         'invokables' => [
             'ShareMeBaby' => Site\ResourcePageBlockLayout\ShareMeBaby::class,
@@ -45,9 +45,9 @@ return [
     'translator' => [
         'translation_file_patterns' => [
             [
-                'type'        => 'gettext',
-                'base_dir'    => dirname(__DIR__) . '/language',
-                'pattern'     => '%s.mo',
+                'type' => 'gettext',
+                'base_dir' => dirname(__DIR__) . '/language',
+                'pattern' => '%s.mo',
                 'text_domain' => null,
             ],
         ],

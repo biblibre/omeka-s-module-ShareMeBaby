@@ -32,7 +32,7 @@ class ShareMeBaby extends AbstractBlockLayout
     /**
      * @var array
      */
-    protected $defaultSettings = array();
+    protected $defaultSettings = [];
 
     /**
      * @param FormElementManager $formElementManager
@@ -41,7 +41,7 @@ class ShareMeBaby extends AbstractBlockLayout
     public function __construct(FormElementManager $formElementManager, array $defaultSettings)
     {
         $this->formElementManager = $formElementManager;
-        $this->defaultSettings    = $defaultSettings;
+        $this->defaultSettings = $defaultSettings;
     }
 
     /**
@@ -63,13 +63,13 @@ class ShareMeBaby extends AbstractBlockLayout
 
         // Default
         if (!array_key_exists('networks', $data)) {
-            $data['networks'] = array();
+            $data['networks'] = [];
         }
 
         $form->setData([
-            'o:block[__blockIndex__][o:data][block_heading]'  => $data['block_heading'],
+            'o:block[__blockIndex__][o:data][block_heading]' => $data['block_heading'],
             'o:block[__blockIndex__][o:data][twitter_handle]' => $data['twitter_handle'],
-            'o:block[__blockIndex__][o:data][networks]'       => $data['networks'],
+            'o:block[__blockIndex__][o:data][networks]' => $data['networks'],
         ]);
         $form->prepare();
         $html = $view->formCollection($form);
@@ -82,16 +82,16 @@ class ShareMeBaby extends AbstractBlockLayout
         $url = $view->serverUrl(true);
 
         // Twitter handle cannot be modified at the block level; use module settings
-        $settings      = $block->getServiceLocator()->get('Omeka\Settings');
-        $configuration = $settings->get('share_me_baby_configuration', array());
+        $settings = $block->getServiceLocator()->get('Omeka\Settings');
+        $configuration = $settings->get('share_me_baby_configuration', []);
         $twitter_handle = $configuration['twitter_handle'] ?? '';
 
         return $view->partial('social-sharing-block/common/block-layouts/social-sharing-block', [
-            'title'          => $block->page()->title(),
-            'block_heading'  => $block->dataValue('block_heading', ''),
-            'networks'       => $block->dataValue('networks', array()),
-            'this_url'       => $url,
+            'title' => $block->page()->title(),
+            'block_heading' => $block->dataValue('block_heading', ''),
+            'networks' => $block->dataValue('networks', []),
+            'this_url' => $url,
             'twitter_handle' => $twitter_handle,
-        ] );
+        ]);
     }
 }
