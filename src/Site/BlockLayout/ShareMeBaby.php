@@ -54,7 +54,7 @@ class ShareMeBaby extends AbstractBlockLayout
         return 'Social share buttons'; // @translate
     }
 
-    public function form(PhpRenderer $view, SiteRepresentation $site, SitePageRepresentation $page = null, SitePageBlockRepresentation $block = null)
+    public function form(PhpRenderer $view, SiteRepresentation $site, ?SitePageRepresentation $page = null, ?SitePageBlockRepresentation $block = null)
     {
         $form = $this->formElementManager->get(InstanceSettings::class);
         $data = $block
